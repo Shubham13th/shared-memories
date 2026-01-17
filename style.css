@@ -1,0 +1,101 @@
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== MOBILE FIRST ===== */
+body {
+  font-family: system-ui, Arial, sans-serif;
+  background: #f9fafb;
+  color: #111827;
+}
+
+/* HEADER */
+header {
+  padding: 20px;
+  text-align: center;
+  background: #2563eb;
+  color: white;
+}
+
+header p {
+  font-size: 14px;
+  margin-top: 6px;
+  opacity: 0.9;
+}
+
+/* MAIN */
+main {
+  padding: 16px;
+}
+
+/* UPLOAD BUTTON */
+.upload-btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 14px;
+  margin-bottom: 24px;
+  background: #22c55e;
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 10px;
+}
+
+/* SECTIONS */
+section {
+  margin-bottom: 30px;
+}
+
+section h2 {
+  margin-bottom: 12px;
+  font-size: 18px;
+}
+
+/* GALLERY */
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+/* MEDIA */
+.gallery img,
+.gallery iframe {
+  width: 100%;
+  border-radius: 12px;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 12px;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+/* ===== TABLET ===== */
+@media (min-width: 640px) {
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ===== DESKTOP ===== */
+@media (min-width: 1024px) {
+  main {
+    max-width: 1100px;
+    margin: auto;
+  }
+
+  .gallery {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  section h2 {
+    font-size: 20px;
+  }
+}

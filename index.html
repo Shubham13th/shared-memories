@@ -2,7 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Our shared memories - Photos and videos from our adventures together" />
+  <meta name="theme-color" content="#2563eb" />
+  
+  <!-- Open Graph / Social Media -->
+  <meta property="og:title" content="Our Shared Memories" />
+  <meta property="og:description" content="Photos & Videos shared by us ❤️" />
+  <meta property="og:type" content="website" />
+  
   <title>Our Shared Memories</title>
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -14,27 +22,47 @@
   </header>
 
   <main>
+    <!-- Upload Button -->
     <a 
       class="upload-btn"
       href="https://drive.google.com/drive/folders/1I6U0Uj6as2J6BRikXQcFsf70VZ84tymP?usp=sharing"
       target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Upload photos or videos to Google Drive"
     >
-      ⬆ Upload Photo / Video
+      <span class="upload-icon">⬆</span>
+      <span>Upload Photo / Video</span>
     </a>
 
+    <!-- Videos Section -->
     <section>
       <h2>🎥 Videos</h2>
-      <div class="gallery" id="videoGallery"></div>
+      <div class="gallery" id="videoGallery">
+        <div class="loading-skeleton"></div>
+        <div class="loading-skeleton"></div>
+      </div>
+      <p class="empty-state" id="videoEmpty" style="display: none;">
+        No videos yet. Be the first to share! 📹
+      </p>
     </section>
 
+    <!-- Photos Section -->
     <section>
       <h2>📸 Photos</h2>
-      <div class="gallery" id="photoGallery"></div>
+      <div class="gallery" id="photoGallery">
+        <div class="loading-skeleton"></div>
+        <div class="loading-skeleton"></div>
+        <div class="loading-skeleton"></div>
+      </div>
+      <p class="empty-state" id="photoEmpty" style="display: none;">
+        No photos yet. Be the first to share! 📷
+      </p>
     </section>
   </main>
 
   <footer>
     <p>Shared using Google Drive</p>
+    <p class="footer-note">Made with ❤️ for our memories</p>
   </footer>
 
   <script src="script.js"></script>

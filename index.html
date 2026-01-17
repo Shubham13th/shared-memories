@@ -1,19 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="description" content="Our shared memories - Photos and videos from our adventures together" />
   <meta name="theme-color" content="#2563eb" />
-  
+
   <!-- Open Graph / Social Media -->
   <meta property="og:title" content="Our Shared Memories" />
   <meta property="og:description" content="Photos & Videos shared by us ❤️" />
   <meta property="og:type" content="website" />
-  
+
   <title>Our Shared Memories</title>
   <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
 
   <header>
@@ -22,17 +24,43 @@
   </header>
 
   <main>
-    <!-- Upload Button -->
-    <a 
-      class="upload-btn"
-      href="https://drive.google.com/drive/folders/1I6U0Uj6as2J6BRikXQcFsf70VZ84tymP?usp=sharing"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Upload photos or videos to Google Drive"
-    >
-      <span class="upload-icon">⬆</span>
-      <span>Upload Photo / Video</span>
-    </a>
+    <!-- Upload Section -->
+    <div class="upload-section">
+      <label for="fileInput" class="upload-btn" role="button" tabindex="0">
+        <span class="upload-icon">⬆</span>
+        <span>Select Photo / Video</span>
+      </label>
+      <input type="file" id="fileInput" accept="image/*,video/*" multiple style="display: none;"
+        aria-label="Select photos or videos from your device" />
+    </div>
+
+    <!-- File Preview Modal -->
+    <div id="previewModal" class="modal" style="display: none;">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>📤 Upload to Google Drive</h3>
+          <button class="close-btn" id="closeModal" aria-label="Close modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p class="modal-instruction">You've selected <strong id="fileCount">0</strong> file(s). Follow these steps:
+          </p>
+          <ol class="upload-steps">
+            <li>Click the button below to open Google Drive</li>
+            <li>Upload your selected files to the shared folder</li>
+            <li>Copy the file IDs and add them to the website</li>
+          </ol>
+          <div id="filePreview" class="file-preview"></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-secondary" id="cancelBtn">Cancel</button>
+          <a class="btn-primary"
+            href="https://drive.google.com/drive/folders/1I6U0Uj6as2J6BRikXQcFsf70VZ84tymP?usp=sharing" target="_blank"
+            rel="noopener noreferrer" id="openDriveBtn">
+            Open Google Drive →
+          </a>
+        </div>
+      </div>
+    </div>
 
     <!-- Videos Section -->
     <section>
@@ -67,4 +95,5 @@
 
   <script src="script.js"></script>
 </body>
+
 </html>

@@ -1,3 +1,115 @@
+// ===== FILE PICKER & UPLOAD FUNCTIONALITY =====
+
+/**
+ * Handle file selection from device
+ */
+function handleFileSelection(event) {
+  const files = event.target.files;
+
+  if (files.length === 0) return;
+
+  // Show modal
+  const modal = document.getElementById('previewModal');
+  const fileCount = document.getElementById('fileCount');
+  const filePreview = document.getElementById('filePreview');
+
+  // Update file count
+  fileCount.textContent = files.length;
+
+  // Clear previous previews
+  filePreview.innerHTML = '';
+
+  // Generate previews
+  Array.from(files).forEach(file => {
+    const previewItem = document.createElement('div');
+    previewItem.className = 'preview-item';
+
+    if (file.type.startsWith('image/')) {
+      // Image preview
+      const img = document.createElement('img');
+      img.src = URL.createObjectURL(file);
+      img.alt = file.name;
+      img.onload = () => URL.revokeObjectURL(img.src); // Clean up
+      previewItem.appendChild(img);
+    } else if (file.type.startsWith('video/')) {
+      // Video preview
+      const video = document.createElement('video');
+      video.src = URL.createObjectURL(file);
+      video.muted = true;
+      video.onloadeddata = () => URL.revokeObjectURL(video.src); // Clean up
+      previewItem.appendChild(video);
+    } else {
+      // Generic file icon
+      const icon = document.createElement('div');
+      icon.className = 'file-icon';
+      icon.textContent = '📄';
+      previewItem.appendChild(icon);
+    }
+
+    // Add filename
+    const fileName = document.createElement('div');
+    fileName.className = 'file-name';
+    fileName.textContent = file.name;
+    previewItem.appendChild(fileName);
+
+    filePreview.appendChild(previewItem);
+  });
+
+  // Show modal
+  modal.style.display = 'flex';
+}
+
+/**
+ * Close modal
+ */
+function closeModal() {
+  const modal = document.getElementById('previewModal');
+  const fileInput = document.getElementById('fileInput');
+
+  modal.style.display = 'none';
+  fileInput.value = ''; // Reset file input
+}
+
+/**
+ * Setup file picker event listeners
+ */
+function setupFilePicker() {
+  const fileInput = document.getElementById('fileInput');
+  const uploadBtn = document.querySelector('.upload-btn');
+  const closeBtn = document.getElementById('closeModal');
+  const cancelBtn = document.getElementById('cancelBtn');
+  const modal = document.getElementById('previewModal');
+
+  // File input change
+  fileInput.addEventListener('change', handleFileSelection);
+
+  // Keyboard accessibility for upload button
+  uploadBtn.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      fileInput.click();
+    }
+  });
+
+  // Close modal handlers
+  closeBtn.addEventListener('click', closeModal);
+  cancelBtn.addEventListener('click', closeModal);
+
+  // Close on backdrop click
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      closeModal();
+    }
+  });
+
+  // Close on Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.style.display === 'flex') {
+      closeModal();
+    }
+  });
+}
+
 // ===== CONFIGURATION =====
 // Replace VIDEO_ID and PHOTO_ID with your actual Google Drive file IDs
 // For "Shared By" labels, use filename format: "name_description.ext"
@@ -24,10 +136,10 @@ const photos = [
  */
 function extractSharedBy(filename) {
   if (!filename) return null;
-  
+
   const parts = filename.split('_');
   if (parts.length < 2) return null;
-  
+
   const name = parts[0];
   return name.charAt(0).toUpperCase() + name.slice(1);
 }
@@ -38,10 +150,10 @@ function extractSharedBy(filename) {
 function createMediaCard(media, type) {
   const card = document.createElement('div');
   card.className = 'media-card';
-  
+
   const wrapper = document.createElement('div');
   wrapper.className = `media-wrapper ${type}`;
-  
+
   if (type === 'video') {
     const iframe = document.createElement('iframe');
     iframe.src = media.url;
@@ -49,49 +161,49 @@ function createMediaCard(media, type) {
     iframe.loading = 'lazy';
     iframe.setAttribute('allowfullscreen', '');
     iframe.className = 'lazy-load';
-    
+
     // Handle load event
     iframe.addEventListener('load', () => {
       iframe.classList.add('loaded');
     });
-    
+
     wrapper.appendChild(iframe);
   } else {
     const img = document.createElement('img');
     img.dataset.src = media.url;
     img.alt = media.name || 'Shared photo';
     img.className = 'lazy-load';
-    
+
     // Handle load event
     img.addEventListener('load', () => {
       img.classList.add('loaded');
     });
-    
+
     // Handle error
     img.addEventListener('error', () => {
       console.error('Failed to load image:', media.url);
       img.alt = 'Failed to load image';
     });
-    
+
     wrapper.appendChild(img);
   }
-  
+
   card.appendChild(wrapper);
-  
+
   // Add "Shared By" label if name is provided
   const sharedBy = extractSharedBy(media.name);
   if (sharedBy) {
     const info = document.createElement('div');
     info.className = 'media-info';
-    
+
     const label = document.createElement('p');
     label.className = 'shared-by';
     label.textContent = `Shared by ${sharedBy}`;
-    
+
     info.appendChild(label);
     card.appendChild(info);
   }
-  
+
   return card;
 }
 
@@ -100,7 +212,7 @@ function createMediaCard(media, type) {
  */
 function setupLazyLoading() {
   const images = document.querySelectorAll('img[data-src]');
-  
+
   if ('IntersectionObserver' in window) {
     const imageObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach(entry => {
@@ -114,7 +226,7 @@ function setupLazyLoading() {
     }, {
       rootMargin: '50px'
     });
-    
+
     images.forEach(img => imageObserver.observe(img));
   } else {
     // Fallback for browsers without IntersectionObserver
@@ -148,11 +260,11 @@ function showEmptyState(emptyElementId) {
 function renderGalleries() {
   const videoGallery = document.getElementById('videoGallery');
   const photoGallery = document.getElementById('photoGallery');
-  
+
   // Remove loading skeletons
   removeLoadingSkeletons(videoGallery);
   removeLoadingSkeletons(photoGallery);
-  
+
   // Render videos
   if (videos.length === 0) {
     showEmptyState('videoEmpty');
@@ -162,7 +274,7 @@ function renderGalleries() {
       videoGallery.appendChild(card);
     });
   }
-  
+
   // Render photos
   if (photos.length === 0) {
     showEmptyState('photoEmpty');
@@ -172,7 +284,7 @@ function renderGalleries() {
       photoGallery.appendChild(card);
     });
   }
-  
+
   // Setup lazy loading for images
   setupLazyLoading();
 }
